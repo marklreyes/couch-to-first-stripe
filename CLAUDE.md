@@ -51,6 +51,8 @@ a real reason not to.
     visits).
   - **Don't add it to `robots.txt`.** A Disallow line would stop crawlers from
     seeing the noindex, and robots.txt is public, so it would advertise the URL.
+- `images/og-image.png` — 1200×630 link-preview image, shared by every page's
+  Open Graph tags. Keep it venue-neutral, without dates or ™.
 - `_headers` — Netlify response headers (`X-Robots-Tag` for the brand guide
   and both success pages). Not served as a page.
 
@@ -58,6 +60,11 @@ Every page includes the Google Analytics tag (`G-ERTBRT8GX6`) in `<head>`.
 Add it to any new page. `success.html` is the signup conversion page: mark its
 page view as a key event in Google Analytics. The privacy policy's "Site
 Analytics" section discloses this, so keep it in sync if tracking changes.
+
+Every page (including the brand guide) has Open Graph tags plus
+`twitter:card` in `<head>`. `og:url` and `og:image` must be absolute URLs on
+`https://couchtofirststripe.com/`. Add them to any new page, and keep
+`og:title` / `og:description` in sync with copy changes.
 
 ## Partner inquiry form (b2b.html)
 
@@ -155,8 +162,8 @@ manages domain config entirely through its own dashboard.
 
 ## Current offering
 
-- Offered through **Escondido Recreation**. Registration opens **Tuesday,
-  Dec. 8 at 10 a.m.** through Escondido Recreation; the **City of
+- Offered through **Escondido Recreation**. Registration opens in **early
+  2027** through Escondido Recreation; the **City of
   Escondido** handles registration, payment, and waivers. No registration URL
   yet.
 - **One 8-week course** this season, **Monday and Wednesday, 1 hour each**,
@@ -176,7 +183,7 @@ manages domain config entirely through its own dashboard.
 
 - **No hard dates in page copy.** Show the month only ("starting in March"),
   no day or year, and no season labels like "Winter 2027". The one exception
-  is the registration-opening date (Dec. 8, 10 a.m.) in the signup section
+  is the registration-opening window ("early 2027") in the schedule and signup sections
   and on `success.html`. Exact dates (day, date, year) are planned for a
   countdown timer component instead of body copy.
 - **Leave off the site for now:**

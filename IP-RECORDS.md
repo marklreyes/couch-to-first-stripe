@@ -26,7 +26,7 @@ Suggested dates from git and Netlify (confirm which one counts):
 
 ## City of Escondido listing goes public
 
-Registration opens 12/8/2026.
+Registration opens in early 2027.
 
 - Date:
 - Proof saved at:
