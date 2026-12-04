@@ -166,9 +166,9 @@ manages domain config entirely through its own dashboard.
   2027** through Escondido Recreation; the **City of
   Escondido** handles registration, payment, and waivers. No registration URL
   yet.
-- **One 8-week course** this season, **Monday and Wednesday, 1 hour each**,
-  starting in March. A second course may be added later: don't promise it.
-  "More courses to come" is fine.
+- **One 8-week course** this season, **Monday and Wednesday, 1 hour each**.
+  No start month or date yet: don't state or assume one. A second course may
+  be added later: don't promise it. "More courses to come" is fine.
 - **Adults 18+**, no experience needed.
 - **Gear:** a gi is required for every class. Students also bring a water
   bottle and a towel, like going to the gym.
@@ -181,10 +181,10 @@ manages domain config entirely through its own dashboard.
 
 ### Keep copy evergreen
 
-- **No hard dates in page copy.** Show the month only ("starting in March"),
-  no day or year, and no season labels like "Winter 2027". The one exception
-  is the registration-opening window ("early 2027") in the schedule and signup sections
-  and on `success.html`. Exact dates (day, date, year) are planned for a
+- **No hard dates in page copy.** No start month, day, or year,
+  and no season labels like "Winter 2027". The one exception is the
+  registration-opening window ("early 2027") in the schedule and signup
+  sections and on `success.html`. Exact dates (day, date, year) are planned for a
   countdown timer component instead of body copy.
 - **Leave off the site for now:**
   - Prices and fees. The city's catalog is the authority.
