@@ -1,0 +1,85 @@
+---
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { isoDate } from '../lib/blog';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Set on posts only: switches the Open Graph type to "article". */
+  article?: { published: Date; modified: Date };
+  /** 1200x630 link-preview image. Defaults to the site-wide one. */
+  shareImage?: { src: string; alt: string; type: string };
+  jsonLd?: object;
+  noindex?: boolean;
+}
+const { title, description, article, jsonLd, noindex = false } = Astro.props;
+const shareImage = Astro.props.shareImage ?? {
+  src: '/images/og-image.png',
+  alt: 'Couch to First Stripe: Everybody starts somewhere. Beginner Brazilian Jiu-Jitsu for adults 18+.',
+  type: 'image/png',
+};
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(shareImage.src, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title} — Couch to First Stripe</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={canonical}>
+<link rel="alternate" type="application/rss+xml" title="Couch to First Stripe Blog" href="/blog/rss.xml">
+<meta property="og:type" content={article ? 'article' : 'website'}>
+<meta property="og:site_name" content="Couch to First Stripe">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content={shareImage.type}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={shareImage.alt}>
+{article && <meta property="article:published_time" content={isoDate(article.published)}>}
+{article && <meta property="article:modified_time" content={isoDate(article.modified)}>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/blog.css">
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+<!-- Google tag (gtag.js) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-ERTBRT8GX6"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ERTBRT8GX6');
+</script>
+</head>
+<body>
+<SiteNav />
+<main>
+<slot />
+<section class="section section--center surface-dark surface-glow">
+  <div class="wrap wrap--narrow">
+    <span class="eyebrow">Adults 18+ · No Experience Needed</span>
+    <h2 class="section-title">Ready to Try Jiu-Jitsu?</h2>
+    <p class="lede blog-cta-text">Couch to First Stripe is a Brazilian Jiu-Jitsu course built for complete beginners. Leave your email and we'll remind you when registration opens.</p>
+    <div class="cta-row">
+      <a href="/#signup" class="btn btn-primary">Remind Me</a>
+      <a href="/" class="btn btn-ghost">See the Program</a>
+    </div>
+  </div>
+</section>
+</main>
+<SiteFooter />
+</body>
+</html>

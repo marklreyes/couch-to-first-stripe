@@ -1,0 +1,11 @@
+---
+import { displayDate, isoDate } from '../lib/blog';
+
+interface Props {
+  pubDate: Date;
+  updatedDate?: Date;
+}
+const { pubDate, updatedDate } = Astro.props;
+---
+<span>Published <time datetime={isoDate(pubDate)}>{displayDate(pubDate)}</time></span>
+{updatedDate && <span>Last updated <time datetime={isoDate(updatedDate)}>{displayDate(updatedDate)}</time></span>}

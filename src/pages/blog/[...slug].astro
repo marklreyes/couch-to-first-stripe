@@ -1,0 +1,116 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import PostDates from '../../components/PostDates.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import { getPosts, isoDate, lastModified, postPath, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, draft, image, imageAlt = '' } = post.data;
+const { Content } = await render(post);
+
+// Checked here because the content schema can't see image dimensions.
+if (image && (image.width < 1200 || image.height < 630)) {
+  throw new Error(
+    `${post.id}: the feature image is ${image.width}x${image.height}. It must be at least 1200x630 pixels.`,
+  );
+}
+
+// JPEG because not every platform's link preview accepts WebP.
+const shareImage = image && {
+  src: (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src,
+  alt: imageAlt,
+  type: 'image/jpeg',
+};
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const url = absolute(postPath(post));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      url,
+      mainEntityOfPage: url,
+      image: absolute(shareImage?.src ?? '/images/og-image.png'),
+      datePublished: isoDate(pubDate),
+      dateModified: isoDate(lastModified(post)),
+      inLanguage: 'en-US',
+      author: {
+        '@type': 'Person',
+        name: 'Mark Reyes',
+        description: 'Brazilian Jiu-Jitsu brown belt and Couch to First Stripe instructor',
+        url: absolute('/'),
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Couch to First Stripe',
+        url: absolute('/'),
+        logo: absolute('/images/favicon.svg'),
+        sameAs: [
+          'https://www.instagram.com/couchtofirststripe',
+          'https://www.youtube.com/@couchtofirststripe',
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: absolute('/blog/') },
+        { '@type': 'ListItem', position: 3, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+<BlogLayout
+  title={title}
+  description={description}
+  article={{ published: pubDate, modified: lastModified(post) }}
+  shareImage={shareImage}
+  jsonLd={jsonLd}
+  noindex={draft}
+>
+  <article class="section surface-light">
+    <div class="wrap wrap--narrow">
+      <a href="/blog/" class="back-link">← All Articles</a>
+      <header class="post-header">
+        <h1>{title}</h1>
+        <p class="post-summary">{description}</p>
+        <p class="post-meta">
+          {draft && <span class="draft-flag">Draft</span>}
+          <span>By Mark Reyes, BJJ brown belt</span>
+          <PostDates pubDate={pubDate} updatedDate={updatedDate} />
+        </p>
+      </header>
+      {image && (
+        <Image
+          class="post-image"
+          src={image}
+          alt={imageAlt}
+          width={1200}
+          height={630}
+          fit="cover"
+          widths={[480, 720, 1200]}
+          sizes="(max-width: 768px) 100vw, 720px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
+      <div class="post-body">
+        <Content />
+      </div>
+      <ShareLinks title={title} url={url} slug={post.id} />
+    </div>
+  </article>
+</BlogLayout>

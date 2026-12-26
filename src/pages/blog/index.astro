@@ -1,0 +1,35 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import PostDates from '../../components/PostDates.astro';
+import { getPosts, postPath } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+<BlogLayout
+  title="Beginner Jiu-Jitsu Blog"
+  description="Plain-language Brazilian Jiu-Jitsu articles for beginners and recreational practitioners, from the instructor behind Couch to First Stripe."
+  noindex={posts.length === 0}
+>
+  <section class="hero surface-dark surface-glow blog-hero">
+    <span class="eyebrow">Blog</span>
+    <h1>Jiu-Jitsu for Beginners</h1>
+    <p class="lede">Plain-language articles for people thinking about their first class, and for anyone who trains for fun.</p>
+  </section>
+  <section class="section surface-light">
+    <div class="wrap wrap--narrow">
+      {posts.length === 0 && <p>The first article is on its way.</p>}
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <p class="post-meta">
+              {post.data.draft && <span class="draft-flag">Draft</span>}
+              <PostDates pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} />
+            </p>
+            <h2><a href={postPath(post)}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BlogLayout>

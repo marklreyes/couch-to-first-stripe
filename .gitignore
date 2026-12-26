@@ -9,3 +9,8 @@
 # Editor temp files
 *.swp
 *~
+
+# Astro build
+node_modules/
+dist/
+.astro/
