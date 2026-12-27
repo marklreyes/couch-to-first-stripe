@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  slug: string;
+}
+const { title, url, slug } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+
+// Plain links: no third-party share scripts, so nothing tracks readers here.
+const links = [
+  { method: 'facebook', label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { method: 'x', label: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}` },
+  { method: 'email', label: 'Email', href: `mailto:?subject=${t}&body=${t}%0A%0A${u}` },
+];
+---
+<section class="share" aria-labelledby="share-heading" data-share-url={url} data-share-title={title} data-share-id={slug}>
+  <h2 id="share-heading">Share This Article</h2>
+  <div class="share-actions">
+    {/* js/blog.js reveals these two when the browser supports them. */}
+    <button type="button" class="share-btn" data-share="native" hidden>Share…</button>
+    <button type="button" class="share-btn" data-share="copy_link" hidden>Copy link</button>
+    {links.map(({ method, label, href }) => (
+      <a
+        class="share-btn"
+        data-share={method}
+        href={href}
+        aria-label={method === 'email' ? 'Share by email' : `Share on ${label}`}
+        {...(method === 'email' ? {} : { target: '_blank', rel: 'noopener' })}
+      >{label}</a>
+    ))}
+  </div>
+  <p class="share-status" role="status"></p>
+</section>
+<script is:inline src="/js/blog.js" defer></script>

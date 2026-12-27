@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Couch to First Stripe — blog (/blog/ and posts, built by Astro)
+   Requires base.css and components.css.
+   ========================================================================== */
+
+.blog-hero{padding:4.5rem 1.5rem 4rem;}
+.blog-hero h1{font-size:clamp(2.4rem, 6vw, 4rem);}
+.blog-cta-text{margin-top:1rem;}
+
+/* ---------- META ---------- */
+.post-meta{
+  display:flex; flex-wrap:wrap; gap:0.3rem 1.4rem;
+  margin:0;
+  font-family:var(--mono); font-size:0.78rem;
+  color:var(--stone-light);
+}
+/* Drafts only render locally and on deploy previews. */
+.draft-flag{color:var(--rust); text-transform:uppercase;}
+
+/* ---------- INDEX ---------- */
+.post-list{list-style:none; margin:0; padding:0;}
+.post-list li{padding:2rem 0; border-top:1px solid var(--chalk-dim);}
+.post-list li:first-child{border-top:none; padding-top:0;}
+.post-list h2{font-size:clamp(1.5rem, 3vw, 2rem); line-height:1.1; margin:0.6rem 0;}
+.post-list h2 a{text-decoration:none;}
+.post-list h2 a:hover{color:var(--rust);}
+.post-list p:last-child{margin:0;}
+
+/* ---------- POST ---------- */
+.back-link{
+  display:inline-block; margin-bottom:2rem;
+  font-family:var(--mono); font-size:0.8rem; text-decoration:none;
+  color:var(--mat-navy);
+}
+.back-link:hover{color:var(--rust);}
+.post-header{margin-bottom:2.5rem; padding-bottom:1.6rem; border-bottom:1px solid var(--chalk-dim);}
+.post-header h1{font-size:clamp(2.2rem, 5.5vw, 3.4rem); line-height:1.02;}
+.post-summary{font-size:1.15rem; margin:1.1rem 0 1.4rem;}
+
+.post-body{line-height:1.7; overflow-wrap:break-word;}
+.post-body p, .post-body li{font-size:1.05rem;}
+.post-body h2{font-size:1.75rem; line-height:1.15; margin:2.8rem 0 0.8rem;}
+.post-body h3{font-size:1.3rem; margin:2rem 0 0.6rem;}
+.post-body a{color:var(--rust);}
+.post-body ul, .post-body ol{padding-left:1.4rem;}
+.post-body li + li{margin-top:0.4rem;}
+.post-body img{display:block; max-width:100%; height:auto; margin:2rem 0;}
+.post-body blockquote{
+  margin:2rem 0; padding-left:1.2rem;
+  border-left:3px solid var(--tatami-green);
+}
+/* Same 1200x630 crop as the link preview, so what you see is what gets shared. */
+.post-image{
+  display:block; width:100%; height:auto;
+  aspect-ratio:1200/630; object-fit:cover;
+  margin:0 0 2.5rem;
+}
+
+/* ---------- SHARE ---------- */
+.share{margin-top:3.5rem; padding-top:1.8rem; border-top:1px solid var(--chalk-dim);}
+.share h2{font-size:1.3rem; margin-bottom:1rem;}
+.share-actions{display:flex; flex-wrap:wrap; gap:0.7rem;}
+.share-btn{
+  font-family:var(--mono); font-size:0.8rem; line-height:1.4;
+  padding:0.7rem 1.1rem;
+  color:var(--mat-navy); background:transparent;
+  border:1px solid var(--mat-navy); border-radius:2px;
+  text-decoration:none; cursor:pointer;
+  transition:color 0.15s ease, background 0.15s ease;
+}
+.share-btn:hover{background:var(--mat-navy); color:var(--chalk);}
+.share-btn:focus-visible{outline:2px solid var(--tatami-green); outline-offset:3px;}
+.share-status{min-height:1.5em; margin:0.8rem 0 0; font-size:0.9rem;}

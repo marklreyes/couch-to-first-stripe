@@ -1,13 +1,55 @@
 # Couch to First Stripe — Project Notes
 
-Static single-page marketing site for Couch to First Stripe, a beginner-friendly
+Static marketing site plus an Astro-built blog (`/blog/`) for Couch to First Stripe, a beginner-friendly
 Brazilian Jiu-Jitsu program modeled on the "Couch to 5K" concept, aimed at adults
 with zero prior experience. Hosted on Netlify (see Deployment).
 
-No build step. No framework. Plain HTML/CSS/JS. Keep it that way unless there's
-a real reason not to.
+The marketing pages are plain HTML/CSS/JS in `public/`, with no framework. Keep
+them that way unless there's a real reason not to. **Astro builds only the
+blog**, and copies `public/` to `dist/` untouched. Netlify publishes `dist/`.
+
+Commands: `npm install` once, `npm run dev` (http://localhost:4321, shows
+drafts), `npm run build` (production output in `dist/`).
+
+## Blog
+
+- Posts are Markdown files in `src/content/blog/`. The file name is the URL:
+  `my-topic.md` → `/blog/my-topic/`. Don't rename a published post without
+  adding a redirect in `public/_redirects`.
+- `placeholder-post.md` is the starter to copy. Keep it `draft: true`.
+- Frontmatter (validated in `src/content.config.ts`): `title`, `description`
+  (160 characters max), `pubDate`, optional `updatedDate`, optional `image` +
+  `imageAlt`, `draft`.
+- **Feature image:** at least 1200×630, stored beside the post. Shown on the
+  post and used for `og:image` and structured data, center-cropped to
+  1200×630. Posts without one fall back to `images/og-image.png`.
+- **Sharing:** `src/components/ShareLinks.astro` + `public/js/blog.js`. Device
+  share sheet and copy link (where supported), Facebook, X, email. Plain links
+  only: no third-party share scripts. Sends a GA `share` event with `method`
+  and the post's slug.
+- **Drafts** show in `npm run dev` and on Netlify deploy previews, never in
+  production.
+- **Dates:** `pubDate` never changes. Set `updatedDate` only after a real
+  content change, not a typo fix. Both show on the page and feed the
+  structured data, Open Graph tags, and sitemap `lastmod`.
+- Put post images beside the post and reference them relatively
+  (`![alt text](./photo.jpg)`); Astro optimizes them.
+- **Audience:** people interested in the program, plus beginner and
+  recreational Jiu-Jitsu practitioners. Posts may mention dates. The other
+  offering and tone rules below still apply (no prices, no promised stripe).
+- `src/layouts/BlogLayout.astro` holds the `<head>`, analytics tag, and the
+  registration CTA. `src/components/SiteNav.astro` and `SiteFooter.astro` are
+  copies of the `index.html` markup with root-relative links.
+- `src/pages/blog/[...slug].astro` outputs the BlogPosting and BreadcrumbList
+  structured data. `src/pages/blog/rss.xml.ts` is the feed.
+- `src/pages/sitemap.xml.ts` lists the public marketing pages by hand. Add new
+  public pages there; never the brand guide or success pages.
+- The blog loads `base.css`, `components.css`, and its own `css/blog.css`.
 
 ## Files
+
+Paths in this section are relative to `public/`. `robots.txt` there only allows
+all crawlers and points to the sitemap.
 
 - `index.html` — the main site
 - `privacy.html` — privacy policy, linked from the footer (and should be linked
@@ -102,8 +144,8 @@ Every page (including the brand guide) has Open Graph tags plus
   `.card-grid` (`--2`) + `.card-label`, `.form-grid` + `.field`
   (`--full`), `.site-nav`, `.site-footer`. Build new marketing pages from
   these before adding page-specific CSS.
-- The nav and footer markup is duplicated in each page's HTML (no build step
-  for includes). Change it in every page that has it.
+- The nav and footer markup is duplicated in each page's HTML and in the blog's
+  `SiteNav.astro` / `SiteFooter.astro`. Change it everywhere that has it.
 - The logo mark SVG uses `fill="currentColor"` for the belt and the
   `.logo-mark__stripe` class for the stripe. Set its color with `color`.
 - Palette token names are historical (`--mat-navy` and `--stripe-gold` are
@@ -116,13 +158,12 @@ file needed — those were GitHub-Pages-specific and don't apply here; Netlify
 manages domain config entirely through its own dashboard.
 
 **Getting it live:**
-1. Push the site files to the GitHub repo, `main` branch (or use Netlify's
-   drag-and-drop deploy if skipping Git entirely for a quick one-off deploy —
-   but Git-connected deploys are better long-term since every push auto-
-   redeploys).
+1. Push to the GitHub repo, `main` branch. Every push auto-redeploys. (For a
+   one-off drag-and-drop deploy, build first and upload `dist/`, never the
+   repo root.)
 2. In Netlify: "Add new site" → "Import an existing project" → connect the
-   GitHub repo → leave **Build command blank** and **Publish directory** set
-   to `/` (root) — no build step for a plain static site.
+   GitHub repo. `netlify.toml` sets the build command (`npm run build`),
+   publish directory (`dist`), and Node version, overriding the dashboard.
 3. Verify it loads at the auto-generated `*.netlify.app` URL before touching
    DNS.
 4. Add the custom domain: Site settings → Domain management → Add a domain.
@@ -181,6 +222,7 @@ manages domain config entirely through its own dashboard.
 
 ### Keep copy evergreen
 
+- These rules cover the marketing pages. Blog posts may mention dates.
 - **No hard dates in page copy.** No start month, day, or year,
   and no season labels like "Winter 2027". The one exception is the
   registration-opening window ("early 2027") in the schedule and signup
@@ -203,21 +245,21 @@ manages domain config entirely through its own dashboard.
   registered. Switch to ® only after a federal registration exists and Mark
   says so.
 - ™ appears only in brand spots: the sticky header brand text and footer
-  wordmark (`index.html`, `b2b.html`), the homepage hero headline (once),
+  wordmark (`index.html`, `b2b.html`, the blog), the homepage hero headline (once),
   and the "Back to Couch to First Stripe" links on `privacy.html` and
   `success.html`. Markup:
   `<sup class="tm">™</sup>` (styled in `base.css`). Not in `<title>`, body
   copy, the favicon, or the logo graphic.
 - Copyright line, in `.fine-print` at the bottom of every page (`index`,
-  `b2b`, `privacy`, `success`, `b2b-success`, `brand-guide`): "© 2026 Mark
+  `b2b`, `privacy`, `success`, `b2b-success`, `brand-guide`, the blog): "© 2026 Mark
   Reyes. All rights reserved." Add it to any new page.
 - `brand-guide.html` documents these rules in its "Trademark & copyright"
   section. Its lockup and merch artwork stays without ™.
 - If the business moves into an LLC, update the copyright holder, the ™
   owner, and this section.
-- `IP-RECORDS.md` is the dated first-use log. It and `CLAUDE.md` sit in the
-  published root, so `_redirects` forces a 404 for both. Add any new
-  internal file there too.
+- `IP-RECORDS.md` is the dated first-use log. It and `CLAUDE.md` sit at the
+  repo root, outside `dist/`, so they aren't published. `_redirects` also
+  forces a 404 for both as a backstop. Never put internal files in `public/`.
 
 ## Outstanding placeholders — not yet real, needed before full public launch
 
