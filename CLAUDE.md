@@ -131,6 +131,20 @@ Every page (including the brand guide) has Open Graph tags plus
 - The privacy policy's "Partner Inquiries" section lists the collected fields
   and names Netlify as processor. Keep it in sync with the form.
 
+## Brand assets (`brand/`)
+
+- Ready-to-use logos, business card, social images, email signature, and merch
+  art. Not published: only `public/images/email-signature.png` is on the site,
+  because the email signature loads it. Don't move or rename that file.
+- Everything is generated. Edit `brand/build.mjs` (`art.mjs` holds the drawing
+  helpers), then run `npm install` once and `npm run build` inside `brand/`.
+  Don't edit output files by hand. It has its own `package.json`, so the
+  Netlify build doesn't install its tools.
+- Keep logo geometry and colors in sync with `public/brand-guide.html`.
+- Text is converted to outlines. Artwork carries no ™ for now; Mark plans to
+  revisit that as the trademark effort progresses.
+- `brand/README.md` says which file to use where.
+
 ## CSS conventions
 
 - **No inline `style=` attributes and no `<style>` blocks.** Put shared rules
@@ -199,7 +213,10 @@ manages domain config entirely through its own dashboard.
 - **Fonts**: `Big Shoulders Display` (headings), `Work Sans` (body),
   `IBM Plex Mono` (small/mono labels). Loaded via Google Fonts.
 - **Tagline:** "Everybody starts somewhere." It carries no ™. The program
-  name and logo are the protected assets.
+  name and logo are the protected assets. Keep the wording and the period.
+  Two artwork forms: sentence case under the logo, or the three-line capitals
+  headline with the mark after "STARTS". Use one per layout, and leave it off
+  patches and avatars, where it's too small to read.
 
 ## Current offering
 
@@ -251,7 +268,7 @@ manages domain config entirely through its own dashboard.
   `<sup class="tm">™</sup>` (styled in `base.css`). Not in `<title>`, body
   copy, the favicon, or the logo graphic.
 - Copyright line, in `.fine-print` at the bottom of every page (`index`,
-  `b2b`, `privacy`, `success`, `b2b-success`, `brand-guide`, the blog): "© 2026 Mark
+  `b2b`, `privacy`, `success`, `b2b-success`, `brand-guide`, the blog): "© 2027 Mark
   Reyes. All rights reserved." Add it to any new page.
 - `brand-guide.html` documents these rules in its "Trademark & copyright"
   section. Its lockup and merch artwork stays without ™.

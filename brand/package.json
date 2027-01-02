@@ -1,0 +1,13 @@
+{
+  "name": "couch-to-first-stripe-brand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "opentype.js": "^2.0.2",
+    "pdfkit": "^0.22.0",
+    "sharp": "^0.35.6"
+  }
+}
